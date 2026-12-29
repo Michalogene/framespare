@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8">
+<style id="main">
+@font-face{font-family:Demo;src:url(font.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Unused;src:url(unused.woff2) format("woff2")}
+:root{--accent:#3af;--gap:6px;--unused:1}
+*{box-sizing:border-box}
+body{margin:0;width:480px;height:360px;overflow:hidden;background:#182034;color:#eef;font:14px/1.3 Demo,Arial;counter-reset:n}
+#grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--gap);padding:6px;height:360px}
+.cell{position:relative;overflow:hidden;background:#24304c;border-radius:6px;padding:4px}
+.pic{width:40px;height:40px;background:url(bg.png) 0 0/20px 20px}
+.badge::before{content:"new ";color:var(--accent)} .badge::after{content:counter(n);counter-increment:n}
+.count{counter-increment:n}
+.spin{width:24px;height:24px;background:linear-gradient(90deg,var(--accent),#f63);animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blend{mix-blend-mode:screen;background:#a30;width:50px;height:20px;margin-top:-10px}
+.glass{position:absolute;right:2px;bottom:2px;width:40px;height:26px;backdrop-filter:blur(3px);background:#fff2}
+.persp{perspective:120px} .persp>i{display:block;width:40px;height:40px;background:#6c6;transform:rotateY(30deg)}
+li:nth-child(2){color:#fd5} ul{margin:0;padding-left:18px}
+.clip{width:40px;height:40px;background:#e6e;clip-path:url(#cp)}
+.masked{position:relative;margin-top:-20px;width:40px;height:40px;background:#5de;mask:url(mask.svg) 0 0/40px 40px}
+.first::first-letter{font-size:24px}
+#hiddenScene{position:absolute;inset:0;visibility:hidden}
+#fade{position:absolute;opacity:0;left:0;top:0}
+.warm{filter:url(#fx)}
+</style>
+<div id="hiddenScene"><p id="hp" class="count">hidden text</p><img id="himg" src="b.png"></div>
+<div id="grid">
+ <div class="cell" id="c1"><div id="t" class="first">Hello <b id="bold">world</b> of paint inputs that wraps lines</div></div>
+ <div class="cell" id="c2"><img id="img" src="a.png" width="36" height="36"><div class="pic" id="pic"></div></div>
+ <div class="cell" id="c3"><span class="badge" id="badge">badge</span><div class="spin" id="spin"></div><div class="blend"></div></div>
+ <div class="cell" id="c4"><canvas id="cv" width="100" height="60"></canvas></div>
+ <div class="cell" id="c5"><svg id="svg" width="120" height="80" viewBox="0 0 120 80">
+  <defs><linearGradient id="g"><stop id="st" offset="0" stop-color="#f55"/><stop offset="1" stop-color="#55f"/></linearGradient>
+  <clipPath id="cp" clipPathUnits="objectBoundingBox"><circle id="cpc" cx=".5" cy=".5" r=".45"/></clipPath>
+  <filter id="fx"><feGaussianBlur id="blur" stdDeviation="1"/></filter><g id="sym"><rect id="symr" width="14" height="14" fill="#fc3"/></g></defs>
+  <path id="path" d="M5 40 Q30 5 60 40 T115 40" stroke="url(#g)" stroke-width="6" fill="none"/><use id="use" href="#sym" x="50" y="55"/>
+  <text id="stx" x="4" y="74" fill="#fff" font-size="11">svg</text><polygon id="poly" points="90,55 110,55 100,75" fill="#8f8"/></svg></div>
+ <div class="cell persp" id="c6"><i id="flip"></i><div class="glass" id="glass"></div></div>
+ <div class="cell" id="c7"><div id="scroller" style="height:20px;width:60px;overflow:hidden">one<br>two<br>three</div><ul id="ul"><li>one<li>two<li>three</ul></div>
+ <div class="cell" id="c8"><div class="clip" id="clip"></div><div class="masked" id="masked"></div></div>
+ <div class="cell" id="c9"><input id="in" value="typed" style="width:70px"><div id="host"></div><div class="warm" id="warm">fx</div><canvas id="gl" width="40" height="30"></canvas></div>
+</div>
+<div id="fade"><p id="fp">invisible</p></div>
+<script>
+const $=id=>document.getElementById(id);
+const root=$("host").attachShadow({mode:"closed"});root.innerHTML='<style>em{color:#9f9}</style><em id="sh">shadow</em>';
+const gl=$("gl").getContext("webgl",{preserveDrawingBuffer:true});
+window.kit={canvasText:"2d",glColor:.5,shadow:root,speed:3};
+window.framespare={width:480,height:360,fps:30,frames:60,css:true,seek(n){
+  $("flip").style.transform=`rotateY(${n*4}deg) translateX(${n/7}px)`;
+  $("img").style.opacity=.3+n/100; $("t").style.transform=`translateY(${Math.sin(n/9)*4}px)`;
+  const c=$("cv").getContext("2d");c.clearRect(0,0,100,60);c.fillStyle="#fb4";c.fillRect(n*kit.speed%80,10,20,20);c.fillStyle="#fff";c.font="12px Arial";c.fillText(kit.canvasText,4,52);
+  gl.clearColor(kit.glColor,n/60,.2,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  $("bold").textContent="w"+n;
+}};
+</script>

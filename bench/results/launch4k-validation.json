@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-29",
+ "note": "Resources sampled every ~6 s during the timed suite. Short rows have few samples.",
+ "resources": [
+  {
+   "label": "Conventional full render",
+   "samples": 55,
+   "peakPrivateMB": 5662.0,
+   "machineCpuPercent": 82,
+   "minFreeRamMB": 986.0,
+   "peakTempC": 85.1
+  },
+  {
+   "label": "RenderDelta, first render",
+   "samples": 55,
+   "peakPrivateMB": 8329.0,
+   "machineCpuPercent": 80,
+   "minFreeRamMB": 561.0,
+   "peakTempC": 85.1
+  },
+  {
+   "label": "Nothing changed",
+   "samples": 2,
+   "peakPrivateMB": 807.0,
+   "machineCpuPercent": 46,
+   "minFreeRamMB": 4598.0,
+   "peakTempC": 81.1
+  },
+  {
+   "label": "Reword one headline (5.4 s scene)",
+   "samples": 8,
+   "peakPrivateMB": 7219.0,
+   "machineCpuPercent": 52,
+   "minFreeRamMB": 1337.0,
+   "peakTempC": 85.1
+  },
+  {
+   "label": "Make the second scene 2 s longer, moving everything after it",
+   "samples": 6,
+   "peakPrivateMB": 5250.0,
+   "machineCpuPercent": 54,
+   "minFreeRamMB": 2972.0,
+   "peakTempC": 85.1
+  },
+  {
+   "label": "Swap two neighbouring scenes",
+   "samples": 8,
+   "peakPrivateMB": 5845.0,
+   "machineCpuPercent": 56,
+   "minFreeRamMB": 2603.0,
+   "peakTempC": 85.1
+  },
+  {
+   "label": "Replace the music",
+   "samples": 2,
+   "peakPrivateMB": 547.0,
+   "machineCpuPercent": 52,
+   "minFreeRamMB": 6413.0,
+   "peakTempC": 81.1
+  },
+  {
+   "label": "Change the background colour of every scene",
+   "samples": 58,
+   "peakPrivateMB": 8793.0,
+   "machineCpuPercent": 78,
+   "minFreeRamMB": 1420.0,
+   "peakTempC": 85.1
+  }
+ ],
+ "cleanComparisons": [
+  {
+   "label": "Reword one headline (5.4 s scene)",
+   "identical": true,
+   "sha256": "2ba641065405a8ef0ddd1cd855a8caca730a0edb379b840d36f41781f6c92178"
+  },
+  {
+   "label": "Make the second scene 2 s longer, moving everything after it",
+   "identical": true,
+   "sha256": "30c4dc937ddfdd3fc1a69ab0554e8f55ea7328f6d921e1a0cd29cb463a91f08e"
+  },
+  {
+   "label": "Replace the music",
+   "identical": true,
+   "sha256": "6baf4867a09a941debdf039aa52fd561d7e351f92cc8d9b68a730a92d5612b0a"
+  },
+  {
+   "label": "Change the background colour of every scene",
+   "identical": true,
+   "sha256": "a97ef9f2c224679004dda582bcdbe02f7e4d71b0efba75414988609988d7bd58"
+  }
+ ],
+ "quality": [
+  {
+   "label": "Conventional full render",
+   "frames": 1800,
+   "vmaf": 97.516482,
+   "vmafMin": 92.889652,
+   "vmaf4k": 99.920237,
+   "vmaf4kMin": 96.919353,
+   "ssim": 0.999705,
+   "ssimMin": 0.999429,
+   "megabytes": 96.017337
+  },
+  {
+   "label": "RenderDelta",
+   "frames": 1800,
+   "vmaf": 97.487406,
+   "vmafMin": 93.002539,
+   "vmaf4k": 99.887771,
+   "vmaf4kMin": 97.007648,
+   "ssim": 0.999696,
+   "ssimMin": 0.999358,
+   "megabytes": 98.579508
+  }
+ ]
+}

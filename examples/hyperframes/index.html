@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FrameSpare HyperFrames example</title>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+:root { --accent: #6ee7ff; --warm: #ffb86b }
+body { margin: 0; background: #0a0e1a }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 20% 10%, #1b2a57, #0a0e1a 60%); color: #fff; font-family: Inter, sans-serif }
+.scene { position: absolute; inset: 0; padding: 130px; box-sizing: border-box }
+h1 { font-size: 130px; line-height: 1.02; letter-spacing: -.04em; margin: 0; font-weight: 700 }
+p { font-size: 44px; opacity: .8 }
+.row { display: flex; gap: 28px; margin-top: 70px }
+.card { flex: 1; height: 420px; border-radius: 30px; padding: 34px; box-sizing: border-box; font-size: 34px; background: linear-gradient(160deg, #ffffff26, #ffffff0a); border: 1px solid #ffffff33; box-shadow: 0 40px 80px #0006 }
+.card b { display: block; font-size: 88px; margin-top: 150px; color: var(--accent) }
+#s3 .card b { color: var(--warm) }
+.line { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--accent), #7c5cff); margin-top: 60px; transform-origin: 0 50% }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+  <section class="scene clip" id="s1" data-start="0" data-duration="3" data-track-index="0"><h1>Edit one scene.</h1><p>The other three are already done.</p><div class="line"></div></section>
+  <section class="scene clip" id="s2" data-start="3" data-duration="3" data-track-index="0"><h1>Paint inputs, hashed</h1><div class="row"><div class="card">boxes<b>412</b></div><div class="card">styles<b>96</b></div><div class="card">images<b>7</b></div><div class="card">fonts<b>2</b></div></div></section>
+  <section class="scene clip" id="s3" data-start="6" data-duration="3" data-track-index="0"><h1>Segments, reused</h1><div class="row"><div class="card">kept<b>11</b></div><div class="card">drawn<b>1</b></div><div class="card">joined<b>12</b></div></div></section>
+  <section class="scene clip" id="s4" data-start="9" data-duration="3" data-track-index="0"><h1>FrameSpare</h1><p>Same pixels as a full render.</p><div class="line"></div></section>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+for (const [i, id] of ["s1", "s2", "s3", "s4"].entries()) {
+  const at = i * 3;
+  tl.fromTo(`#${id} h1`, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "power3.out" }, at + .1);
+  if (document.querySelector(`#${id} p`)) tl.fromTo(`#${id} p`, { opacity: 0 }, { opacity: .8, duration: .6 }, at + .7);
+  if (document.querySelector(`#${id} .line`)) tl.fromTo(`#${id} .line`, { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power2.inOut" }, at + .4);
+  if (document.querySelector(`#${id} .card`)) tl.fromTo(`#${id} .card`, { y: 160, opacity: 0, rotate: 4 }, { y: 0, opacity: 1, rotate: 0, duration: .9, stagger: .12, ease: "back.out(1.4)" }, at + .3);
+  tl.to(`#${id} h1`, { x: 40, duration: 1.8, ease: "none" }, at + 1.1);
+}
+window.__timelines = window.__timelines || {};
+window.__timelines.main = tl;
+</script>
+</body>
+</html>

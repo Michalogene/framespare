@@ -1,0 +1,7 @@
+{ "scenes": [
+  { "kind": "title", "title": "Change two seconds", "note": "Render two seconds", "hue": 210, "frames": 90 },
+  { "kind": "bars", "title": "Every frame has a fingerprint", "note": "", "hue": 260, "frames": 100 },
+  { "kind": "cards", "title": "Equal inputs, equal pixels", "note": "Segment", "hue": 330, "frames": 100 },
+  { "kind": "bars", "title": "Only the difference is drawn", "note": "", "hue": 20, "frames": 100 },
+  { "kind": "title", "title": "FrameSpare", "note": "Incremental rendering for video made with code", "hue": 180, "frames": 90 }
+] }

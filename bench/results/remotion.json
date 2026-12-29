@@ -1,0 +1,219 @@
+{
+ "suite": "remotion",
+ "title": "Remotion project, 14.4 s, 1920x1080, 30 fps, JPEG capture",
+ "workers": 4,
+ "crf": 18,
+ "runs": 1,
+ "date": "2026-12-27",
+ "machine": {
+  "cpu": "AMD Ryzen 7 7435HS",
+  "threads": 16,
+  "memoryGB": 17,
+  "platform": "win32",
+  "node": "v24.16.0"
+ },
+ "rows": [
+  {
+   "label": "remotion render",
+   "kind": "full",
+   "seconds": 34.29,
+   "megabytes": 8.71,
+   "speedup": 1
+  },
+  {
+   "label": "RenderDelta, first render",
+   "kind": "first",
+   "seconds": 31.66,
+   "megabytes": 5.59,
+   "frames": 432,
+   "phases": {
+    "analyze": 3340,
+    "render": 17214,
+    "assemble": 5486,
+    "total": 26040
+   },
+   "map": [
+    [0, 41, "rendered"],
+    [41, 65, "rendered"],
+    [65, 83, "rendered"],
+    [83, 103, "rendered"],
+    [103, 120, "rendered"],
+    [120, 154, "rendered"],
+    [154, 183, "rendered"],
+    [183, 204, "rendered"],
+    [204, 227, "rendered"],
+    [227, 247, "rendered"],
+    [247, 271, "rendered"],
+    [271, 331, "rendered"],
+    [331, 346, "rendered"],
+    [346, 373, "rendered"],
+    [373, 388, "rendered"],
+    [388, 421, "rendered"],
+    [421, 432, "rendered"]
+   ],
+   "speedup": 1.08
+  },
+  {
+   "label": "Nothing changed",
+   "kind": "edit",
+   "seconds": 9.94,
+   "frames": 0,
+   "total": 432,
+   "segments": [0, 17],
+   "phases": {
+    "analyze": 3369,
+    "render": 39,
+    "assemble": 539,
+    "total": 3947
+   },
+   "audio": "reused",
+   "mode": "pure",
+   "map": [
+    [0, 41, "reused"],
+    [41, 65, "reused"],
+    [65, 83, "reused"],
+    [83, 103, "reused"],
+    [103, 120, "reused"],
+    [120, 154, "reused"],
+    [154, 183, "reused"],
+    [183, 204, "reused"],
+    [204, 227, "reused"],
+    [227, 247, "reused"],
+    [247, 271, "reused"],
+    [271, 331, "reused"],
+    [331, 346, "reused"],
+    [346, 373, "reused"],
+    [373, 388, "reused"],
+    [388, 421, "reused"],
+    [421, 432, "reused"]
+   ],
+   "changed": [],
+   "sha256": "e1d752edd3d3968e0bc7f1c85b7a3286cbb2db06eedf118a22aae06aac237f25",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 3.45
+  },
+  {
+   "label": "Reword one headline",
+   "kind": "edit",
+   "seconds": 18.23,
+   "frames": 117,
+   "total": 432,
+   "segments": [4, 16],
+   "phases": {
+    "analyze": 3387,
+    "render": 8527,
+    "assemble": 538,
+    "total": 12451
+   },
+   "audio": "reused",
+   "mode": "pure",
+   "map": [
+    [0, 41, "reused"],
+    [41, 65, "reused"],
+    [65, 83, "reused"],
+    [83, 103, "reused"],
+    [103, 120, "reused"],
+    [120, 154, "reused"],
+    [154, 172, "rendered"],
+    [172, 195, "rendered"],
+    [195, 242, "rendered"],
+    [242, 271, "rendered"],
+    [271, 331, "reused"],
+    [331, 346, "reused"],
+    [346, 373, "reused"],
+    [373, 388, "reused"],
+    [388, 421, "reused"],
+    [421, 432, "reused"]
+   ],
+   "changed": [
+    [167, 266]
+   ],
+   "sha256": "b71ddff5638d0f607089589f643b0aaec85f0f73f6eb1ab1147d04b29914db2a",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 1.88
+  },
+  {
+   "label": "Change the music volume",
+   "kind": "edit",
+   "seconds": 14.66,
+   "frames": 0,
+   "total": 432,
+   "segments": [0, 17],
+   "phases": {
+    "analyze": 3540,
+    "render": 37,
+    "assemble": 5184,
+    "total": 8761
+   },
+   "audio": "rendered",
+   "mode": "pure",
+   "map": [
+    [0, 41, "reused"],
+    [41, 65, "reused"],
+    [65, 83, "reused"],
+    [83, 103, "reused"],
+    [103, 120, "reused"],
+    [120, 154, "reused"],
+    [154, 183, "reused"],
+    [183, 204, "reused"],
+    [204, 227, "reused"],
+    [227, 247, "reused"],
+    [247, 271, "reused"],
+    [271, 331, "reused"],
+    [331, 346, "reused"],
+    [346, 373, "reused"],
+    [373, 388, "reused"],
+    [388, 421, "reused"],
+    [421, 432, "reused"]
+   ],
+   "changed": [],
+   "sha256": "a4263c32230393d3b4cb3107161230020c1ef19fe9954b94c79fc31e9dc36e32",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 2.34
+  },
+  {
+   "label": "Change a spring used by every scene",
+   "kind": "edit",
+   "seconds": 24.66,
+   "frames": 432,
+   "total": 432,
+   "segments": [16, 16],
+   "phases": {
+    "analyze": 3093,
+    "render": 16225,
+    "assemble": 418,
+    "total": 19736
+   },
+   "audio": "reused",
+   "mode": "pure",
+   "map": [
+    [0, 15, "rendered"],
+    [15, 48, "rendered"],
+    [48, 67, "rendered"],
+    [67, 100, "rendered"],
+    [100, 131, "rendered"],
+    [131, 182, "rendered"],
+    [182, 206, "rendered"],
+    [206, 229, "rendered"],
+    [229, 270, "rendered"],
+    [270, 299, "rendered"],
+    [299, 321, "rendered"],
+    [321, 342, "rendered"],
+    [342, 363, "rendered"],
+    [363, 384, "rendered"],
+    [384, 418, "rendered"],
+    [418, 432, "rendered"]
+   ],
+   "changed": [
+    [1, 432]
+   ],
+   "sha256": "7bbc2bd0066a3580ee4231082031f6b3c41fcf79d83a7d037e0496e9eddf2454",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 1.39
+  }
+ ]
+}

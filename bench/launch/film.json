@@ -1,0 +1,18 @@
+{
+  "fps": 30,
+  "fade": 12,
+  "scenes": [
+    { "kind": "title", "seconds": 5.4, "accent": "#7dd3fc", "accent2": "#6366f1", "title": "The ocean is a machine", "note": "Meridian reads it in real time" },
+    { "kind": "globe", "seconds": 5.4, "accent": "#5eead4", "accent2": "#0ea5e9", "title": "14,200 buoys", "note": "One living picture of the sea" },
+    { "kind": "chart", "seconds": 5.4, "accent": "#fda4af", "accent2": "#f43f5e", "title": "Swell, hour by hour", "note": "Significant wave height, metres" },
+    { "kind": "cards", "seconds": 5.4, "accent": "#fcd34d", "accent2": "#f97316", "title": "Every station speaks", "items": ["Azores", "Tasman", "Biscay", "Aleutian", "Coral", "Barents", "Labrador", "Agulhas"] },
+    { "kind": "number", "seconds": 5.4, "accent": "#c4b5fd", "accent2": "#8b5cf6", "value": 98.6, "title": "forecast accuracy at 72 hours", "note": "Verified against 11 years of records" },
+    { "kind": "routes", "seconds": 5.4, "accent": "#86efac", "accent2": "#10b981", "title": "Routes that bend with weather", "note": "Less fuel, fewer surprises" },
+    { "kind": "title", "seconds": 5.4, "accent": "#f9a8d4", "accent2": "#db2777", "title": "Storms leave signatures", "note": "We learned to read them early" },
+    { "kind": "chart", "seconds": 5.4, "accent": "#93c5fd", "accent2": "#2563eb", "title": "Pressure drops first", "note": "Hectopascals below the seasonal mean" },
+    { "kind": "cards", "seconds": 5.4, "accent": "#a7f3d0", "accent2": "#059669", "title": "Alerts, already sorted", "items": ["Gale", "Swell", "Fog", "Ice", "Surge", "Squall", "Current", "Calm"] },
+    { "kind": "globe", "seconds": 5.4, "accent": "#fdba74", "accent2": "#ea580c", "title": "Pole to pole", "note": "Refreshed every ninety seconds" },
+    { "kind": "number", "seconds": 5.4, "accent": "#67e8f9", "accent2": "#0891b2", "value": 31.4, "title": "less fuel on the Atlantic run", "note": "Median of 412 crossings" },
+    { "kind": "title", "seconds": 5, "accent": "#e2e8f0", "accent2": "#38bdf8", "title": "Meridian", "note": "Know the water" }
+  ]
+}

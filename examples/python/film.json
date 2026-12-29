@@ -1,0 +1,5 @@
+{
+  "title": "Quarterly revenue",
+  "bars": [["Jan", 42], ["Feb", 58], ["Mar", 71], ["Apr", 64], ["May", 88], ["Jun", 97]],
+  "closing": "Drawn by Python, reused by FrameSpare"
+}

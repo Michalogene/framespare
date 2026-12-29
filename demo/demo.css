@@ -1,0 +1,32 @@
+@font-face { font-family: Display; font-weight: 500; src: url(fonts/space-grotesk-latin-500-normal.woff2) }
+@font-face { font-family: Display; font-weight: 700; src: url(fonts/space-grotesk-latin-700-normal.woff2) }
+@font-face { font-family: Body; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) }
+@font-face { font-family: Body; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) }
+:root { --bg: #11130f; --ink: #f3f1e7; --dim: #9b9c8f; --line: #34372f; --kept: #4d5a49; --drawn: #ff6a2b }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); overflow: hidden }
+#stage { position: relative; width: 1920px; height: 1080px; background: var(--bg); color: var(--ink); font: 400 34px/1.4 Body, sans-serif; font-variant-numeric: tabular-nums; overflow: hidden }
+section { position: absolute; inset: 0; padding: 110px 120px }
+h1 { font: 700 132px/1.02 Display, sans-serif; letter-spacing: -.045em; margin: 0; max-width: 1500px }
+h2 { font: 700 72px/1.08 Display, sans-serif; letter-spacing: -.035em; margin: 0; max-width: 1500px }
+p { margin: 26px 0 0; color: var(--dim); max-width: 1560px }
+b { font-weight: 600; color: var(--ink) }
+canvas { position: absolute }
+.code { position: absolute; left: 120px; top: 560px; font: 500 46px/1.7 Display, sans-serif; color: var(--dim); white-space: pre }
+.code em { font-style: normal; color: var(--drawn) }
+.lane { position: absolute; left: 120px; right: 120px }
+.lane .name { display: flex; justify-content: space-between; align-items: baseline; font: 500 44px Display, sans-serif }
+.lane .clock { font: 700 92px/1 Display, sans-serif; letter-spacing: -.04em }
+.track { position: relative; height: 74px; margin-top: 22px; background: #1c1f19; border-radius: 6px; overflow: hidden }
+.track i { position: absolute; top: 0; bottom: 0; left: 0 }
+.shots { position: absolute; left: 120px; right: 120px; top: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px }
+.shots img { width: 100%; display: block; border-radius: 6px }
+.shots span { display: block; margin-top: 18px; color: var(--dim) }
+.hash { position: absolute; left: 120px; right: 120px; bottom: 96px; font: 500 30px/1.7 Display, sans-serif; color: var(--dim) }
+.hash b { font-weight: 500 }
+.row { display: grid; grid-template-columns: 830px 1fr; align-items: center; height: 86px; border-top: 1px solid var(--line) }
+.row .bar { display: flex; align-items: center; gap: 22px }
+.row .bar i { display: block; height: 30px; border-radius: 3px; background: var(--drawn) }
+.rows { position: absolute; left: 120px; right: 120px; top: 290px }
+.cmd { position: absolute; left: 120px; bottom: 100px; font: 500 40px Display, sans-serif; color: var(--dim) }
+.fine { position: absolute; left: 120px; bottom: 96px; max-width: 1680px }

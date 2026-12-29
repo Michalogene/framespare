@@ -1,0 +1,18 @@
+{
+ "rows": [
+  {
+   "label": "Conventional full render",
+   "vmaf": 97.256081,
+   "vmafMin": 92.222707,
+   "ssim": 0.999176,
+   "megabytes": 31.737486
+  },
+  {
+   "label": "RenderDelta",
+   "vmaf": 97.218949,
+   "vmafMin": 92.126265,
+   "ssim": 0.999165,
+   "megabytes": 32.308664
+  }
+ ]
+}

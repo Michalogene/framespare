@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8>
+<style>body{margin:0;background:#101830;color:#fff;font:600 28px Arial}
+.scene{position:absolute;inset:0;visibility:hidden}.box{position:absolute;width:90px;height:90px;border-radius:12px;background:var(--accent,#4af)}
+.title{position:absolute;left:24px;top:20px}</style>
+<div class=scene id=a><div class=title>Scene one</div><div class=box style="top:90px"></div></div>
+<div class=scene id=b><div class=title>Scene two</div><div class=box style="top:90px;background:#fa4"></div></div>
+<div class=scene id=c><div class=title>Scene three</div><div class=box style="top:90px;background:#4fa"></div></div>
+<script>
+const L=40, S=["a","b","c"].map(i=>document.getElementById(i));
+window.framespare={width:320,height:240,fps:30,frames:S.length*L,seek(n){S.forEach((s,i)=>{const k=n-i*L;s.style.visibility=k>=0&&k<L?"visible":"hidden";s.querySelector(".box").style.transform=`translateX(${k*5.3}px) rotate(${k*3}deg)`})}};
+</script>

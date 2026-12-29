@@ -1,0 +1,66 @@
+{
+  "name": "framespare",
+  "version": "0.1.0",
+  "description": "Incremental rendering engine for code-generated video. Re-renders only the frames whose paint inputs changed.",
+  "license": "MIT",
+  "author": "Michalogene (https://github.com/Michalogene)",
+  "homepage": "https://github.com/Michalogene/framespare#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Michalogene/framespare.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Michalogene/framespare/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "framespare": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs/*.md",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=3 \"test/*.test.ts\"",
+    "test:unit": "node --test test/unit.test.ts",
+    "bench": "node bench/run.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "video",
+    "rendering",
+    "incremental",
+    "cache",
+    "remotion",
+    "hyperframes",
+    "ffmpeg",
+    "motion-graphics",
+    "agents",
+    "mcp"
+  ],
+  "devDependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.2"
+  }
+}

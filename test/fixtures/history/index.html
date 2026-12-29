@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#123;color:#fff;font:600 40px Arial}
+div{position:absolute;left:40.3px}#a{top:20px;will-change:transform}#b{top:120px}#c{top:220px;will-change:transform,opacity}#d{top:320.4px;animation:k 4s linear infinite}#e{top:420px}
+@keyframes k{0%{transform:scale(.4) rotate(0)}50%{transform:scale(2) rotate(9deg)}100%{transform:none}}</style>
+<div id=a>will change scale</div><div id=b>plain transform</div><div id=c>opacity and scale</div><div id=d>css animation</div><div id=e><span style="display:inline-block" id=f>inline block</span><svg width=200 height=60><text y=40 fill=#fff id=g>svg text</text></svg></div>
+<script>window.framespare={width:960,height:540,fps:30,frames:120,seek(n){const s=n<60?.3+n/40:1;a.style.transform=`scale(${s})`;b.style.transform=`scale(${s}) rotate(${n<60?n:0}deg)`;c.style.opacity=n<60?n/60:1;c.style.transform=`translateX(${n<60?n*.37:0}px) scale(${s})`;f.style.transform=`translateY(${n<60?n*.3:0}px) rotate(${n<60?1:0}deg)`;g.setAttribute("transform",`rotate(${n<60?n/9:0})`);d.getAnimations().forEach(x=>{x.pause();x.currentTime=n*1000/30})}}</script>

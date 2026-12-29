@@ -1,0 +1,142 @@
+{
+ "suite": "uncacheable",
+ "title": "Launch film cut to 15 s, with film grain that cannot be proven repeatable",
+ "workers": 4,
+ "crf": 18,
+ "runs": 1,
+ "date": "2026-12-27",
+ "machine": {
+  "cpu": "AMD Ryzen 7 7435HS",
+  "threads": 16,
+  "memoryGB": 17,
+  "platform": "win32",
+  "node": "v24.16.0"
+ },
+ "rows": [
+  {
+   "label": "Conventional full render",
+   "kind": "full",
+   "seconds": 27.54,
+   "megabytes": 43.44,
+   "speedup": 1
+  },
+  {
+   "label": "RenderDelta, first render",
+   "kind": "first",
+   "seconds": 44.39,
+   "megabytes": 43.4,
+   "frames": 462,
+   "phases": {
+    "analyze": 4839,
+    "render": 36374,
+    "assemble": 2154,
+    "total": 43366
+   },
+   "map": [
+    [0, 60, "uncacheable"],
+    [60, 86, "uncacheable"],
+    [86, 109, "uncacheable"],
+    [109, 130, "uncacheable"],
+    [130, 151, "uncacheable"],
+    [151, 184, "uncacheable"],
+    [184, 206, "uncacheable"],
+    [206, 228, "uncacheable"],
+    [228, 246, "uncacheable"],
+    [246, 276, "uncacheable"],
+    [276, 301, "uncacheable"],
+    [301, 352, "uncacheable"],
+    [352, 384, "uncacheable"],
+    [384, 441, "uncacheable"],
+    [441, 462, "uncacheable"]
+   ],
+   "speedup": 0.62
+  },
+  {
+   "label": "Nothing changed, but every frame has new random grain",
+   "kind": "edit",
+   "seconds": 37.78,
+   "frames": 462,
+   "total": 462,
+   "segments": [16, 16],
+   "phases": {
+    "analyze": 6869,
+    "render": 29111,
+    "assemble": 632,
+    "total": 36613
+   },
+   "audio": "reused",
+   "mode": "pure",
+   "map": [
+    [0, 15, "uncacheable"],
+    [15, 48, "uncacheable"],
+    [48, 67, "uncacheable"],
+    [67, 105, "uncacheable"],
+    [105, 153, "uncacheable"],
+    [153, 175, "uncacheable"],
+    [175, 205, "uncacheable"],
+    [205, 239, "uncacheable"],
+    [239, 268, "uncacheable"],
+    [268, 283, "uncacheable"],
+    [283, 343, "uncacheable"],
+    [343, 370, "uncacheable"],
+    [370, 416, "uncacheable"],
+    [416, 438, "uncacheable"],
+    [438, 460, "uncacheable"],
+    [460, 462, "uncacheable"]
+   ],
+   "changed": [
+    [0, 462]
+   ],
+   "sha256": "a60f684ad9e5328b2e1e5e4f3a252144f328f05eaa6638f51ab6a297f3d31e3b",
+   "uncacheable": [
+    "Math.random() or a live clock (--seed-random and --virtual-clock make them repeatable)"
+   ],
+   "notes": [],
+   "speedup": 0.73
+  },
+  {
+   "label": "Same film with seeded grain (the fix), then one headline reworded",
+   "kind": "edit",
+   "seconds": 18.95,
+   "frames": 205,
+   "total": 462,
+   "segments": [8, 19],
+   "phases": {
+    "analyze": 2961,
+    "render": 14468,
+    "assemble": 645,
+    "total": 18074
+   },
+   "audio": "reused",
+   "mode": "pure",
+   "map": [
+    [0, 20, "reused"],
+    [20, 38, "reused"],
+    [38, 64, "reused"],
+    [64, 87, "reused"],
+    [87, 147, "reused"],
+    [147, 163, "rendered"],
+    [163, 181, "rendered"],
+    [181, 214, "rendered"],
+    [214, 244, "rendered"],
+    [244, 273, "rendered"],
+    [273, 291, "rendered"],
+    [291, 308, "rendered"],
+    [308, 352, "rendered"],
+    [352, 369, "reused"],
+    [369, 398, "reused"],
+    [398, 417, "reused"],
+    [417, 432, "reused"],
+    [432, 448, "reused"],
+    [448, 462, "reused"]
+   ],
+   "changed": [
+    [161, 312]
+   ],
+   "sha256": "3a4b5ebb142410975dfe96c80eba452c65f4d6aad7e5c8214d95fc99b4dd3908",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 1.45
+  }
+ ]
+}

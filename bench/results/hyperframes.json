@@ -1,0 +1,158 @@
+{
+ "suite": "hyperframes",
+ "title": "HyperFrames project, 12 s, 1920x1080, 30 fps, JPEG capture",
+ "workers": 4,
+ "crf": 18,
+ "runs": 1,
+ "date": "2026-12-27",
+ "machine": {
+  "cpu": "AMD Ryzen 7 7435HS",
+  "threads": 16,
+  "memoryGB": 17,
+  "platform": "win32",
+  "node": "v24.16.0"
+ },
+ "rows": [
+  {
+   "label": "HyperFrames render",
+   "kind": "full",
+   "seconds": 18.43,
+   "megabytes": 2.74,
+   "speedup": 1
+  },
+  {
+   "label": "RenderDelta, first render",
+   "kind": "first",
+   "seconds": 17.65,
+   "megabytes": 1.87,
+   "frames": 340,
+   "phases": {
+    "analyze": 3529,
+    "render": 9714,
+    "assemble": 331,
+    "total": 13574
+   },
+   "map": [
+    [0, 25, "rendered"],
+    [25, 56, "rendered"],
+    [56, 75, "rendered"],
+    [75, 96, "rendered"],
+    [96, 156, "rendered"],
+    [156, 174, "rendered"],
+    [174, 215, "rendered"],
+    [215, 246, "rendered"],
+    [246, 298, "rendered"],
+    [298, 317, "rendered"],
+    [317, 360, "rendered"]
+   ],
+   "speedup": 1.04
+  },
+  {
+   "label": "Nothing changed",
+   "kind": "edit",
+   "seconds": 10.05,
+   "frames": 0,
+   "total": 360,
+   "segments": [0, 11],
+   "phases": {
+    "analyze": 5406,
+    "render": 40,
+    "assemble": 526,
+    "total": 5972
+   },
+   "audio": "none",
+   "mode": "pure",
+   "map": [
+    [0, 25, "reused"],
+    [25, 56, "reused"],
+    [56, 75, "reused"],
+    [75, 96, "reused"],
+    [96, 156, "reused"],
+    [156, 174, "reused"],
+    [174, 215, "reused"],
+    [215, 246, "reused"],
+    [246, 298, "reused"],
+    [298, 317, "reused"],
+    [317, 360, "reused"]
+   ],
+   "changed": [],
+   "sha256": "134745eca3b3c4394e5da667112eb9ad9a05ef7cbc246a8b27bf4a9b646304f1",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 1.83
+  },
+  {
+   "label": "Reword one headline",
+   "kind": "edit",
+   "seconds": 11.2,
+   "frames": 133,
+   "total": 360,
+   "segments": [5, 12],
+   "phases": {
+    "analyze": 2613,
+    "render": 3542,
+    "assemble": 364,
+    "total": 6519
+   },
+   "audio": "none",
+   "mode": "pure",
+   "map": [
+    [0, 25, "reused"],
+    [25, 56, "reused"],
+    [56, 75, "reused"],
+    [75, 96, "reused"],
+    [96, 156, "reused"],
+    [156, 174, "reused"],
+    [174, 195, "rendered"],
+    [195, 216, "rendered"],
+    [216, 235, "rendered"],
+    [235, 295, "rendered"],
+    [295, 317, "rendered"],
+    [317, 360, "reused"]
+   ],
+   "changed": [
+    [184, 270]
+   ],
+   "sha256": "b39f8db27fe1da68cabb0dbaa1a361e9eb0c311a5585ded8f97dc0f0571868d0",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 1.65
+  },
+  {
+   "label": "Change a font size used by every scene",
+   "kind": "edit",
+   "seconds": 13.91,
+   "frames": 340,
+   "total": 360,
+   "segments": [11, 11],
+   "phases": {
+    "analyze": 2326,
+    "render": 8016,
+    "assemble": 303,
+    "total": 10645
+   },
+   "audio": "none",
+   "mode": "pure",
+   "map": [
+    [0, 27, "rendered"],
+    [27, 87, "rendered"],
+    [87, 147, "rendered"],
+    [147, 185, "rendered"],
+    [185, 201, "rendered"],
+    [201, 250, "rendered"],
+    [250, 280, "rendered"],
+    [280, 304, "rendered"],
+    [304, 324, "rendered"],
+    [324, 343, "rendered"],
+    [343, 360, "rendered"]
+   ],
+   "changed": [
+    [0, 360]
+   ],
+   "sha256": "8a6d952381e35b330b2f174bf21b3f5e10c4433b10bf8035d8238285544d2006",
+   "uncacheable": [],
+   "notes": [],
+   "speedup": 1.32
+  }
+ ]
+}
