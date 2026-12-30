@@ -174,7 +174,7 @@ const scenes = [
     };
   }],
   [5, (s) => {
-    const h = el(s, "h1", "", "FrameSpare"), p = el(s, "p", "", "Incremental rendering for video made with code. Version 0.1.0, tested on Windows 11. macOS and Linux are untested."), c = el(s, "div", "cmd", "framespare render film/ -o film.mp4");
+    const h = el(s, "h1", "", "FrameSpare"), p = el(s, "p", "", "Incremental rendering for video made with code. Version 0.1.1, tested on Windows 11. macOS and Linux are untested."), c = el(s, "div", "cmd", "framespare render film/ -o film.mp4");
     s.style.paddingTop = "380px";
     return (t) => (enter(h, t, 0.1), enter(p, t, 0.5), enter(c, t, 1));
   }],

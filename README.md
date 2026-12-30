@@ -1,8 +1,14 @@
 # FrameSpare
 
-**Incremental rendering for video made with code.** Change two seconds of a one-minute film, and only those seconds and a few frames around them are drawn again. The result has the same bytes as a full render.
+**Incremental rendering for Remotion and other video made with code.** Change two seconds of a one-minute film, and only those seconds and a few frames around them are drawn again. The result has the same bytes as a full render.
 
-It works on the project you already have. A [Remotion](https://remotion.dev) or [HyperFrames](https://github.com/heygen-com/hyperframes) project keeps its own packages, which still bundle it, run it and mix its sound, and Chrome still draws it. FrameSpare decides which frames have to be drawn. Plain HTML pages and renderers in any other language work too. HyperFrames support is early: [see what your project can expect](#your-project).
+Use it on the [Remotion](https://remotion.dev) project you already have. Nothing in it changes: its own packages still bundle it and mix its sound, and Chrome still draws it. FrameSpare decides which frames have to be drawn.
+
+```
+framespare render src/index.ts --composition MyVideo -o out.mp4
+```
+
+It also renders plain HTML pages and takes frames from renderers in any other language. [HyperFrames](https://github.com/heygen-com/hyperframes) support is early and gains little so far: [see what your project can expect](#your-project).
 
 [![One headline reworded in a one-minute 4K film: 49.5 s with FrameSpare, 6 min 23 s for a conventional full render, medians of three rounds against our own baseline](docs/demo.png)](https://github.com/Michalogene/framespare/blob/HEAD/docs/demo.mp4)
 
@@ -70,7 +76,7 @@ framespare verify bench/launch -o film.mp4        # prove it against a render fr
 | Page animated by CSS or GSAP, with no setup | `framespare render page.html --duration 12 -o out.mp4` |
 | Python, Rust, anything | `framespare render . -o out.mp4 -- python renderer.py` |
 
-- **Remotion** projects need no changes. What FrameSpare uses, `@remotion/bundler` and `@remotion/renderer`, comes with `@remotion/cli`; with pnpm, add the two to the project. If the report names `Math.random()`, for example because an SVG gradient gets a random id as in Remotion's own Hello World, add `--seed-random`. Without it those frames are drawn on every render.
+- **Remotion** projects need no changes. What FrameSpare uses, `@remotion/bundler` and `@remotion/renderer`, comes with `@remotion/cli`; with pnpm, add the two to the project. If the report names `Math.random()`, for example because an SVG gradient gets a random id as in Remotion's own Hello World, add `--seed-random`. Without it those frames are drawn on every render. We have measured one Remotion project, 14.4 s at 1080p, once: after a headline edit it took 18.2 s, against 34.3 s with `remotion render`. [Details](docs/benchmarks.md).
 - **HyperFrames** projects need one package that the `hyperframes` command does not bring along: `npm install --save-dev @hyperframes/producer`. Support is early:
   - **Projects with an embedded `<video>` or with shader transitions gain nothing yet.** They are handed to HyperFrames for a full render. Five of the eight HyperFrames example projects we looked at contain a video.
   - **Many others are drawn by a single worker**, because GSAP leaves traces of the frames it has shown before and FrameSpare then plays the film in order. The result is right, but a first render can take much longer than with HyperFrames itself.
