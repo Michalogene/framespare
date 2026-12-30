@@ -2,6 +2,8 @@
 
 The promise: **an incremental render has the same bytes as a render from nothing.** When FrameSpare cannot show that a frame is safe to reuse, it draws the frame again.
 
+One thing no renderer can promise: frames that a project draws with unseeded random numbers or a live clock differ between any two renders, full or not. They are never reused, and the report names them.
+
 This page says how that works, how it is tested, and where it ends.
 
 ## A frame is reused because of what it paints, not because of which files changed
@@ -68,7 +70,7 @@ Animated GIF, APNG and WebP images, `<iframe>`, `<object>` and `<embed>`, playin
 - **Edits** (`test/edits.test.ts`): text, colour, timing, inserted and deleted time, swapped scenes, replaced image contents, shared styles. Each result must have the same bytes as a render from nothing.
 - **Raster history** (`test/safety.test.ts`): one frame, reached in four ways, must have one set of pixels.
 - **Fuzzing** (`test/fuzz.test.ts`): a random series of edits, each compared the same way. Set `FRAMESPARE_SEED` and `FRAMESPARE_EDITS` for longer runs.
-- **Safety** (`test/safety.test.ts`): every step of the ladder above, damaged cache entries, inputs that change during a render, failing pages.
+- **Safety** (`test/safety.test.ts`): every step of the ladder above, damaged cache entries, inputs that change during a render, failing pages, pages that wait for an animation frame.
 - **Integrations** (`test/integrations.test.ts`): the Remotion and HyperFrames examples, edited and compared with clean renders.
 
 You can run the same check on your own project:

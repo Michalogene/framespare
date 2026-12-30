@@ -2,6 +2,12 @@
 
 **Incremental rendering for video made with code.** Change two seconds of a one-minute film, and only those seconds and a few frames around them are drawn again. The result has the same bytes as a full render.
 
+It works on the project you already have. A [Remotion](https://remotion.dev) or [HyperFrames](https://github.com/heygen-com/hyperframes) project keeps its own packages, which still bundle it, run it and mix its sound, and Chrome still draws it. FrameSpare decides which frames have to be drawn. Plain HTML pages and renderers in any other language work too. HyperFrames support is early: [see what your project can expect](#your-project).
+
+[![One headline reworded in a one-minute 4K film: 49.5 s with FrameSpare, 6 min 23 s for a conventional full render, medians of three rounds against our own baseline](docs/demo.png)](https://github.com/Michalogene/framespare/blob/HEAD/docs/demo.mp4)
+
+[Watch the demo](https://github.com/Michalogene/framespare/blob/HEAD/docs/demo.mp4), itself rendered with FrameSpare.
+
 <!-- numbers:start -->
 **On our 60-second 4K demo film, re-rendering after a headline edit was at least 5x faster than a conventional full render, and at least 7x faster after inserting two seconds.** The files were byte-identical to renders from nothing.
 
@@ -20,9 +26,7 @@
 **What we compared with.** The conventional full render is our own baseline ([`bench/conventional.mjs`](https://github.com/Michalogene/framespare/blob/HEAD/bench/conventional.mjs)): the same browser, capture format, 4 workers and CRF 18, without the incremental part. We have not measured Remotion or HyperFrames at 4K and make no claim about them there. This is one film, made for the benchmark, on one Windows laptop (AMD Ryzen 7 7435HS). Small edits gain; first renders and edits to every frame do not. [Method, limits, raw data and how to repeat it](docs/benchmarks.md).
 <!-- numbers:end -->
 
-[Watch the demo](https://github.com/Michalogene/framespare/blob/HEAD/docs/demo.mp4), itself rendered with FrameSpare. Works with plain HTML, [Remotion](https://remotion.dev), [HyperFrames](https://github.com/heygen-com/hyperframes), and renderers in any other language.
-
-> **Version 0.1.0, tested on Windows 11 only.** See [platforms](#platforms) before you use it anywhere else.
+> **Version 0.1.1, tested on Windows 11 only.** See [platforms](#platforms) before you use it anywhere else.
 
 ## Start
 
@@ -31,7 +35,7 @@ You need Node 22.18 or later, FFmpeg, and Chrome, Edge or `chrome-headless-shell
 From the [release](https://github.com/Michalogene/framespare/releases):
 
 ```
-npm install -g https://github.com/Michalogene/framespare/releases/download/v0.1.0/framespare-0.1.0.tgz
+npm install -g https://github.com/Michalogene/framespare/releases/download/v0.1.1/framespare-0.1.1.tgz
 framespare doctor
 ```
 
@@ -56,13 +60,29 @@ framespare render bench/launch -o film.mp4        # only those are drawn
 framespare verify bench/launch -o film.mp4        # prove it against a render from nothing
 ```
 
-| Your project | Command |
+## Your project
+
+| Project | Command |
 | --- | --- |
-| HTML page or folder | `framespare render film/ -o out.mp4` |
-| Page animated by CSS or GSAP, with no setup | `framespare render page.html --duration 12 -o out.mp4` |
 | Remotion | `framespare render src/index.ts --composition MyVideo -o out.mp4` |
 | HyperFrames | `framespare render my-project/ -o out.mp4` |
+| HTML page or folder | `framespare render film/ -o out.mp4` |
+| Page animated by CSS or GSAP, with no setup | `framespare render page.html --duration 12 -o out.mp4` |
 | Python, Rust, anything | `framespare render . -o out.mp4 -- python renderer.py` |
+
+- **Remotion** projects need no changes. What FrameSpare uses, `@remotion/bundler` and `@remotion/renderer`, comes with `@remotion/cli`; with pnpm, add the two to the project. If the report names `Math.random()`, for example because an SVG gradient gets a random id as in Remotion's own Hello World, add `--seed-random`. Without it those frames are drawn on every render.
+- **HyperFrames** projects need one package that the `hyperframes` command does not bring along: `npm install --save-dev @hyperframes/producer`. Support is early:
+  - **Projects with an embedded `<video>` or with shader transitions gain nothing yet.** They are handed to HyperFrames for a full render. Five of the eight HyperFrames example projects we looked at contain a video.
+  - **Many others are drawn by a single worker**, because GSAP leaves traces of the frames it has shown before and FrameSpare then plays the film in order. The result is right, but a first render can take much longer than with HyperFrames itself.
+
+Besides our own examples we tried Remotion's Hello World and two HyperFrames examples (`nyt-graph` and `decision-tree`), with one text edited in each. All three had the same bytes as a clean render, Hello World with `--seed-random`. The two HyperFrames films were drawn by one worker and gained next to nothing, because the edited text is on screen for most of the film. Run `framespare plan` on your own project after an edit to see what it would save.
+
+## When another tool fits better
+
+- **You render once, or most edits change every frame.** Use the renderer you have. FrameSpare only adds its analysis on top.
+- **You write HyperFrames pages and do not need Chrome to draw them.** Look at [bloodmotion](https://github.com/bikinmotion/bloodmotion). It draws them with an engine of its own, without a browser, publishes much shorter times for full renders than HyperFrames, also draws only the changed frames after an edit, and runs on Linux and macOS as well. It is made for HyperFrames pages, not for Remotion projects. We have not measured the two against each other.
+
+FrameSpare is for keeping the project, the renderer and Chrome's picture as they are, and for getting the bytes of a clean render after every edit, also when scenes move. `framespare verify` checks that on your own project.
 
 ## How it works
 
@@ -75,8 +95,8 @@ Cuts between segments follow the content, so when you insert or delete time, eve
 ## When it cannot be sure
 
 - **Frames that depend on earlier frames** are detected and drawn in order.
-- **Random numbers, live clocks, GIFs, iframes** and other things that cannot be checked are drawn on every render, and the report says which frames and why. `--seed-random` and `--virtual-clock` make the first two repeatable.
-- **HyperFrames projects with embedded video or shader transitions** are handed to HyperFrames for a full render.
+- **Random numbers, live clocks, GIFs, iframes** and other things that cannot be checked are drawn on every render, and the report says which frames and why. `--seed-random` and `--virtual-clock` make the first two repeatable. Without them such frames differ between any two renders, so `verify` reports a difference.
+- **HyperFrames projects with embedded video or shader transitions** are handed to HyperFrames for a full render, and the report says so.
 - **Files that change during a render** make it fail rather than mix two versions.
 
 [What is covered, how it is tested, and the known limits](docs/correctness.md).

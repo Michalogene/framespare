@@ -1,6 +1,6 @@
 {
   "name": "framespare",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Incremental rendering engine for code-generated video. Re-renders only the frames whose paint inputs changed.",
   "license": "MIT",
   "author": "Michalogene (https://github.com/Michalogene)",

@@ -105,6 +105,27 @@
       for (const f of due) f(clock.ms);
     };
   }
+  /**
+   * Waits for work of the page. On a virtual clock, callbacks of requestAnimationFrame otherwise run once per
+   * seek, after it, and a page that waits for one before it is ready would wait forever. So real animation
+   * frames run them until the work is done. The time they are given stays that of the frame.
+   * HyperFrames is left out: it always has a virtual clock, and is played with one such callback round per frame.
+   */
+  const withFrames = async (work) => {
+    if (!clock || contract === contracts.hyperframes) return work();
+    let waiting = true;
+    const pump = () => {
+      if (!waiting) return;
+      clock.tick();
+      N.raf(pump);
+    };
+    N.raf(pump);
+    try {
+      return await work();
+    } finally {
+      waiting = false;
+    }
+  };
 
   /* ---------------------------------------------------------------- hashing */
 
@@ -879,7 +900,7 @@
     },
     async open(name) {
       contract = contracts[name];
-      const info = await contract.open();
+      const info = await withFrames(() => contract.open());
       await document.fonts.ready;
       if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
       return info;
@@ -891,7 +912,7 @@
     async seek(n) {
       if (clock) clock.ms = (n * fps[1] * 1000) / fps[0];
       seed = Math.imul(n + 1, 0x9e3779b1);
-      await contract.seek(n, (n * fps[1]) / fps[0]);
+      await withFrames(() => contract.seek(n, (n * fps[1]) / fps[0]));
       if (clock) clock.tick();
       await settle();
     },

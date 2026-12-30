@@ -54,6 +54,33 @@ test("Remotion: a text edit renders its scene, a sound edit renders nothing", { 
   assert.deepEqual([sound.frames.toRender, sound.audio], [0, "rendered"]);
 });
 
+test("Remotion: a random id made on load, as in Remotion's Hello World, does not stop the render", { skip: skip("remotion"), timeout: 180_000 }, async () => {
+  using p = borrow("remotion", ["package.json", "src", "public"]);
+  writeFileSync(join(p.dir, "src/hello.tsx"), `import { useState } from "react";
+import { Composition, random, registerRoot, useCurrentFrame } from "remotion";
+import text from "./hello.json";
+const Film = () => {
+  const [id] = useState(() => String(random(null)));
+  const frame = useCurrentFrame();
+  return <svg viewBox="0 0 320 180" style={{ background: "#fff" }}><defs><linearGradient id={id}><stop offset="0" stopColor="red" /><stop offset="1" stopColor="blue" /></linearGradient></defs>
+    <rect x={frame} y="20" width="80" height="80" fill={"url(#" + id + ")"} />{frame >= 100 ? <text x="20" y="150">{text.title}</text> : null}</svg>;
+};
+registerRoot(() => <Composition id="Hello" component={Film} width={320} height={180} fps={30} durationInFrames={150} />);`);
+  writeFileSync(join(p.dir, "src/hello.json"), '{ "title": "Welcome" }');
+  const project: TargetOptions = { target: join(p.dir, "src/hello.tsx"), composition: "Hello" };
+  const first = await p.render(project);
+  assert.equal(first.mode, "pure");
+  assert.match(first.uncacheable[0]!.reason, /Math\.random/);
+  // Seeded, the same project is as reusable as any other.
+  const seeded = { ...project, seedRandom: true };
+  await p.render(seeded);
+  p.edit("src/hello.json", "Welcome", "Goodbye");
+  const edited = await p.render(seeded);
+  assert.deepEqual([edited.mode, edited.uncacheable, edited.changedRanges], ["pure", [], [[100, 150]]]);
+  assert.ok(edited.frames.reused > 0);
+  assert.equal(edited.sha256, (await p.render(seeded, true)).sha256, "the incremental render differs from a clean one");
+});
+
 test("HyperFrames: a text edit renders its scene", { skip: skip("hyperframes") }, async () => {
   using p = borrow("hyperframes", ["index.html"]);
   cpSync(join(example("hyperframes"), "node_modules/gsap/dist/gsap.min.js"), join(p.dir, "gsap.min.js"));

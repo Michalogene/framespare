@@ -68,6 +68,7 @@ ${Object.entries(names).map(([name, label]) => { const s = repeat.summary[name];
 - ✓ marks edits whose file was also compared with a render from nothing, and had the same bytes.
 - Browser, FFmpeg and file caches of the operating system are warm in every row. The laptop was in normal use, not specially prepared. The tables below are single runs, unlike the one above. In the repeated test, the same render varied by up to ${Math.round(Math.max(...Object.values(repeat.summary).map((s) => (s.max - s.min) / s.median)) * 100)}% of its median, so read these as an indication.
 - The raw results were recorded under the project's earlier working name, RenderDelta. After the rename, a render of the launch film at 480x270 gave the same bytes as before it.
+- Everything here was measured with FrameSpare 0.1.0. Version 0.1.1 only changes how it waits for pages that are on a virtual clock. The launch film is not rendered that way.
 
 ${suites.map(table).join("\n")}
 ${

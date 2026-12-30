@@ -59,6 +59,18 @@ test("a live clock is noticed, and the virtual clock fixes it", async () => {
   assert.equal((await film.render({}, { virtualClock: true })).frames.toRender, 0);
 });
 
+test("a page that waits for an animation frame does not hang when its clock is virtual", { timeout: 60_000 }, async () => {
+  using film = new Film();
+  // Waits once while loading and once per frame. Its random offset differs between workers, so both are checked again with a virtual clock.
+  const script = `const next=()=>new Promise(ok=>requestAnimationFrame(ok)),shift=Math.random()*3,{seek}=window.framespare;
+window.framespare.ready=next();window.framespare.seek=async n=>{await next();seek(n);els.forEach(el=>el.children[0].style.marginLeft=shift+"px")}`;
+  film.write({ scenes: scenes().slice(0, 2), script });
+  await film.render();
+  assert.equal((await film.render()).mode, "pure");
+  await film.check({}, { virtualClock: true, seedRandom: true });
+  assert.equal((await film.render({}, { virtualClock: true, seedRandom: true })).frames.toRender, 0);
+});
+
 test("WebGL without preserveDrawingBuffer is not trusted; with it, it is", async () => {
   using film = new Film();
   const script = 'const gl=document.getElementById("c").getContext("webgl");window.extra=n=>{gl.clearColor(n/140,.3,.6,1);gl.clear(gl.COLOR_BUFFER_BIT)}';

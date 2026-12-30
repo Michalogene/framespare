@@ -34,9 +34,9 @@ framespare render src/index.ts --composition MyVideo -o out.mp4
 framespare render src/index.ts --composition MyVideo --props '{"title":"Hi"}' -o out.mp4
 ```
 
-Nothing in the project changes. FrameSpare uses the project's own Remotion packages (`@remotion/bundler` and `@remotion/renderer` must be installed) for bundling, `calculateMetadata`, `delayRender()` and the audio mix. See `examples/remotion`.
+Nothing in the project changes. FrameSpare uses the project's own Remotion packages (`@remotion/bundler` and `@remotion/renderer`, which `@remotion/cli` brings along; with pnpm, add them to the project) for bundling, `calculateMetadata`, `delayRender()` and the audio mix. See `examples/remotion`.
 
-Tested with Remotion 4.0.551. The adapter relies on globals that `@remotion/renderer` shares with the bundle and that are not a public API, so another version may need an update. Remotion has its own licence, which may require a company licence.
+Tested with Remotion 4.0.551 and 4.0.552, also with `<OffthreadVideo>`, and with Remotion's Hello World template. That template gives its gradients random ids, so its frames are drawn on every render unless you pass `--seed-random`. The adapter relies on globals that `@remotion/renderer` shares with the bundle and that are not a public API, so another version may need an update. Remotion has its own licence, which may require a company licence.
 
 ## HyperFrames
 
@@ -44,9 +44,17 @@ Tested with Remotion 4.0.551. The adapter relies on globals that `@remotion/rend
 framespare render my-project/ -o out.mp4
 ```
 
-The project needs `@hyperframes/producer`, which compiles it, serves it and mixes its sound. See `examples/hyperframes`. Tested with 0.10.75.
+The project needs `@hyperframes/producer`, which compiles it, serves it and mixes its sound. The `hyperframes` command does not install it:
+
+```
+npm install --save-dev @hyperframes/producer
+```
+
+See `examples/hyperframes`. Tested with 0.10.75 and 0.10.82.
 
 Projects with an embedded `<video>` or with shader transitions are rendered in full by HyperFrames, because it composites those outside the page. The report then has a `fallback` field with the reason.
+
+Many other projects are rendered in order by one worker (`mode: "ordered"`). GSAP writes inline styles when a timeline is played and rewound, so the same frame does not look the same to FrameSpare in every worker, even where the pixels are equal. The result is right, but slower.
 
 ## A renderer in another language
 

@@ -13,7 +13,7 @@ Loop: **edit → plan → render**. Keep the same `--cache-dir` for the life of 
 2. Run `framespare render <target> -o out.mp4 --json`. The result has the same bytes as a full render.
 3. Look at the changed frames before you say it is done, for example `ffmpeg -ss <from/fps> -i out.mp4 -frames:v 1 check.png`.
 
-Targets: an HTML file or folder, a HyperFrames folder, `src/index.ts --composition <id>` for Remotion, or `-- <command>` for a process renderer. For drafts add `--scale 0.5` and `--capture jpeg`; drafts and finals are cached side by side.
+Targets: an HTML file or folder, a HyperFrames folder, `src/index.ts --composition <id>` for Remotion, or `-- <command>` for a process renderer. A HyperFrames project needs `npm install --save-dev @hyperframes/producer`; ask before you add it. For drafts add `--scale 0.5` and `--capture jpeg`; drafts and finals are cached side by side.
 
 ## Reading the report
 
