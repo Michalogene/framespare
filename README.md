@@ -38,12 +38,12 @@ It also renders plain HTML pages and takes frames from renderers in any other la
 
 You need Node 22.18 or later, FFmpeg, and Chrome, Edge or `chrome-headless-shell`. There are no other dependencies, and nothing leaves your machine.
 
-From the [release](https://github.com/Michalogene/framespare/releases):
-
 ```
-npm install -g https://github.com/Michalogene/framespare/releases/download/v0.1.1/framespare-0.1.1.tgz
+npm install -g framespare
 framespare doctor
 ```
+
+The same package is on the [releases page](https://github.com/Michalogene/framespare/releases), with its checksum.
 
 Or from source:
 
